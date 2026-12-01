@@ -1,0 +1,399 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial");
+  ascent-override: 94.9%;
+  descent-override: 29.66%;
+  line-gap-override: 0%;
+  size-adjust: 104.53%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman");
+  ascent-override: 117.94%;
+  descent-override: 36.93%;
+  line-gap-override: 0%;
+  size-adjust: 83.94%;
+}
+
+:root {
+  --bg: #030303;
+  --surface: #0b0b0b;
+  --ink: #f1eee8;
+  --muted: #aaa9a4;
+  --subtle: #7d7972;
+  --accent: #ff8c59;
+  --accent-soft: #ffac82;
+  --line: rgba(241, 238, 232, 0.16);
+  --line-warm: rgba(142, 121, 99, 0.28);
+  --gutter: clamp(24px, 5vw, 88px);
+  --font-sans: "DM Sans", "DM Sans Fallback", Arial, sans-serif;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[data-motion="off"] {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    line-height: 1.75;
+  }
+
+  em {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #030303;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.editorial-em {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* Reference chapter container & max-1500px centering */
+.chapter {
+  padding: 100px var(--gutter) 120px;
+  position: relative;
+}
+
+@media (min-width: 1600px) {
+  .chapter {
+    padding-left: max(var(--gutter), calc((100vw - 1500px) / 2));
+    padding-right: max(var(--gutter), calc((100vw - 1500px) / 2));
+  }
+}
+
+@media (max-width: 700px) {
+  .chapter {
+    padding: 65px var(--gutter);
+  }
+}
+
+.chapter h2 {
+  font-size: clamp(48px, 5.5vw, 88px);
+  line-height: 1.03;
+}
+
+@media (max-width: 700px) {
+  .chapter h2 {
+    font-size: 40px;
+  }
+}
+
+/* Reference section top hairline label with accent square marker */
+.section-label {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #9d9d9d;
+}
+
+.section-label > span:first-child {
+  color: #e5cbb0;
+  letter-spacing: 1.6px;
+  font-size: 11px;
+}
+
+.section-label > span:first-child::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 6px;
+  height: 6px;
+  background: #cb8e5b;
+  margin-right: 13px;
+}
+
+@media (max-width: 700px) {
+  .section-label {
+    padding-top: 15px;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+
+  .section-label > span:first-child {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .section-label > span:last-child {
+    display: none;
+  }
+}
+
+/* Signal text character scramble container */
+.signal-text {
+  position: relative;
+  display: inline-grid;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-text-size {
+  visibility: hidden;
+  pointer-events: none;
+  grid-area: 1 / 1;
+}
+
+.signal-text-live {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Masked hero line reveal */
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+/* Subtle editorial hero grid (6 columns matching reference) */
+.hero-grid-bg {
+  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 16.666% 100%;
+  mask-image: linear-gradient(#000 10%, transparent 92%);
+  -webkit-mask-image: linear-gradient(#000 10%, transparent 92%);
+}
+
+@media (max-width: 700px) {
+  .hero-grid-bg {
+    background-size: 50% 100%;
+  }
+}
+
+/* Reference keyframes */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes scroll-line-slide {
+  0% {
+    transform: scaleX(0.3);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(0.3);
+    transform-origin: right;
+  }
+}
+
+@keyframes signal-interference {
+  0%, 100% {
+    text-shadow: none;
+    transform: none;
+  }
+  24% {
+    text-shadow: 1.5px 0 rgba(189, 128, 86, 0.48), -1px 0 rgba(182, 196, 205, 0.34);
+    transform: translateX(0.8px);
+  }
+  52% {
+    text-shadow: -1px 0 rgba(189, 128, 86, 0.42), 1px 0 rgba(182, 196, 205, 0.27);
+    transform: translateX(-0.8px);
+  }
+}
+
+@keyframes display-interference {
+  0%, 100% {
+    text-shadow: none;
+  }
+  28% {
+    text-shadow: 2px 0 rgba(209, 162, 115, 0.4), -1px 1px rgba(156, 174, 179, 0.27);
+  }
+  58% {
+    text-shadow: -1px 0 rgba(209, 162, 115, 0.27), 1px -1px rgba(156, 174, 179, 0.2);
+  }
+}
+
+@keyframes path-arrive {
+  from {
+    opacity: 0.5;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 107, 44, 0.55);
+  display: inline-block;
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+.scroll-line {
+  width: 34px;
+  height: 1px;
+  background: var(--muted);
+  display: inline-block;
+  animation: scroll-line-slide 2.8s ease-in-out infinite;
+}
+
+.path-arrive-item {
+  animation: 0.45s cubic-bezier(0.22, 1, 0.36, 1) both path-arrive;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) h1:hover em,
+  html:not([data-motion="off"]) h2:hover em {
+    animation: 0.45s ease-out display-interference;
+  }
+
+  html:not([data-motion="off"]) button:hover .signal-text-live,
+  html:not([data-motion="off"]) button:focus-visible .signal-text-live {
+    animation: 0.38s ease-out signal-interference;
+  }
+}
+
+/* Light sheen sweep on pill CTA and featured work frame */
+.pill-sheen,
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.pill-sheen::after,
+.card-sheen::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 48%, transparent 66%);
+  transform: translateX(-110%);
+}
+
+html:not([data-motion="off"]) .pill-sheen:hover::after {
+  transform: translateX(110%);
+  transition: transform 0.7s ease;
+}
+
+html:not([data-motion="off"]) .card-sheen:hover::after {
+  transform: translateX(110%);
+  transition: transform 0.85s ease;
+}
+
+/* Impact stage subtle orbital ring */
+.impact-ring::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 10%;
+  right: -35vw;
+  width: 75vw;
+  height: 75vw;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 148, 148, 0.15);
+  box-shadow: 0 0 0 90px rgba(148, 148, 148, 0.04), 0 0 0 180px rgba(148, 148, 148, 0.02);
+}
+
+/* Editorial link underline arrow motion matching reference .text-link */
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #6e6e6e;
+  font-size: 12px;
+  color: var(--ink);
+  transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+}
+
+.editorial-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  gap: 28px;
+}
+
+/* Disable all transitions and CSS animations when Motion is toggled OFF */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
