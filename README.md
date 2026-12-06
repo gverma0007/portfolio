@@ -2,6 +2,10 @@
 
 Personal portfolio built with React, TypeScript, Vite, Tailwind CSS v4, Framer Motion, and custom WebGL/Canvas particle animations.
 
+🔗 **[https://gauravverma.pages.dev/](https://gauravverma.pages.dev/)**
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Website-blue?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gauravverma.pages.dev/)
+
 ## Stack
 
 - **Framework:** React 19 + TypeScript + Vite
