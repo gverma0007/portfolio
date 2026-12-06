@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gauravverma.pages.dev/sitemap.xml
+
